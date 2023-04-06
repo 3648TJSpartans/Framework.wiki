@@ -71,3 +71,64 @@ The Encoder element defines an encoder used in a motor. It contains the followin
 * id: The unique identifier for the PID controller.
 * encoderPort: The ID of the encoder
 
+## SwerveDrive Example 
+
+```xml
+<subsystem type="SwerveDrive" id="SwerveDrive" width="21" wheel_base="25.5" maxSpeedMetersPerSecond="4.8" maxAngularSpeed=" 6.283185307179586" xController="1" yController="1" thetaController="1">
+
+        <module id="front_left" angularOffset="-1.5707963267948966"> 
+            <motor id="drive" controller="sparkmax" port="4" idleMode="break">
+                <encoder id="driveEncoder" type="relative" port="encoder" distance_per_pulse="0.04715244973706135" />
+                <pid id="PID" encoderPort="encoder" kp="0.04" ki="0" kd="0" kf="0.2081708518741928" kMinOutput="-1.0" kMaxOutput="1.0" distance_per_pulse="0.04715244973706135" />
+            </motor>
+            <motor id="turn" controller="sparkmax" port="3" idleMode="break">
+                <encoder id="neoTurnEncoder" type="relative" port="encoder"/>
+                <encoder id="turnEncoder" type="absolute" port="data" inverted="true" distance_per_pulse="6.283185307179586" />
+                <pid id="PID" encoderPort="data" kp="1" ki="0" kd="0" kf="0" kMinOutput="-1.0" kMaxOutput="1.0" distance_per_pulse="6.283185307179586"
+                    setPositionPIDWrappingEnabled="true" setPositionPIDWrappingMinInput="0" setPositionPIDWrappingMaxInput="6.283185307179586"/>
+            </motor>
+        </module>
+        
+        <module id="front_right" angularOffset="0">
+            <motor id="drive" controller="sparkmax" port="8" idleMode="break"> 
+                <encoder id="driveEncoder" type="relative" port="encoder" distance_per_pulse="0.04715244973706135" />
+                <pid id="PID" encoderPort="encoder" kp="0.04" ki="0" kd="0" kf="0.2081708518741928" kMinOutput="-1.0" kMaxOutput="1.0" distance_per_pulse="0.04715244973706135" />
+            </motor>
+            <motor id="turn" controller="sparkmax" port="7" idleMode="break">
+                <encoder id="neoTurnEncoder" type="relative" port="encoder"/>
+                <encoder id="turnEncoder" type="absolute" port="data" inverted="true" distance_per_pulse="6.283185307179586" />
+                <pid id="PID" encoderPort="data" kp="1" ki="0" kd="0" kf="0" kMinOutput="-1.0" kMaxOutput="1.0" distance_per_pulse="6.283185307179586"
+                    setPositionPIDWrappingEnabled="true" setPositionPIDWrappingMinInput="0" setPositionPIDWrappingMaxInput="6.283185307179586"/>
+            </motor>
+        </module>
+
+        <module id="back_left" angularOffset="3.141592653589793"> 
+             <motor id="drive" controller="sparkmax" port="2" idleMode="break">
+                <encoder id="driveEncoder" type="relative" port="encoder" distance_per_pulse="0.04715244973706135" />
+                <pid id="PID" encoderPort="encoder" kp="0.04" ki="0" kd="0" kf="0.2081708518741928" kMinOutput="-1.0" kMaxOutput="1.0" distance_per_pulse="0.04715244973706135" />
+            </motor>
+            <motor id="turn" controller="sparkmax" port="1" idleMode="break">
+                <encoder id="neoTurnEncoder" type="relative" port="encoder"/>
+                <encoder id="turnEncoder" type="absolute" port="data" inverted="true" distance_per_pulse="6.283185307179586" />
+                <pid id="PID" encoderPort="data" kp="1" ki="0" kd="0" kf="0" kMinOutput="-1.0" kMaxOutput="1.0" distance_per_pulse="6.283185307179586"
+                    setPositionPIDWrappingEnabled="true" setPositionPIDWrappingMinInput="0" setPositionPIDWrappingMaxInput="6.283185307179586"/>
+            </motor>
+        </module>
+        
+        <module id="back_right" angularOffset="1.5707963267948966"> 
+            <motor id="drive" controller="sparkmax" port="6" idleMode="break">
+                <encoder id="driveEncoder" type="relative" port="encoder" distance_per_pulse="0.04715244973706135" />
+                <pid id="PID" encoderPort="encoder" kp="0.04" ki="0" kd="0" kf="0.2081708518741928" kMinOutput="-1.0" kMaxOutput="1.0" distance_per_pulse="0.04715244973706135" />
+            </motor>
+            <motor id="turn" controller="sparkmax" port="5" idleMode="break">
+                <encoder id="neoTurnEncoder" type="relative" port="encoder"/>
+                <encoder id="turnEncoder" type="absolute" port="data" inverted="true" distance_per_pulse="6.283185307179586" />
+                <pid id="PID" encoderPort="data" kp="1" ki="0" kd="0" kf="0" kMinOutput="-1.0" kMaxOutput="1.0" distance_per_pulse="6.283185307179586"
+                    setPositionPIDWrappingEnabled="true" setPositionPIDWrappingMinInput="0" setPositionPIDWrappingMaxInput="6.283185307179586"/>
+            </motor>
+        </module>
+
+        <gyro id="swerveGyro" type="ADIS16448"></gyro>
+
+    </subsystem>
+```
