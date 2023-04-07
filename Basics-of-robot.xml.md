@@ -77,17 +77,3 @@ pid element defines a PID controller for the motor. It can have the following at
         </motor>
     </subsystem>
 ```
-### Solenoid 
-The subsystem element can contain one or more solenoid elements, which are used to define solenoids within the subsystem. The solenoid element can have the following attributes:
-
-* id: A unique identifier for the solenoid.
-* vendor: The vendor or manufacturer of the solenoid controller (in this case, CTREPCM).
-* port: The port number on the solenoid controller to which the solenoid is connected.
-* type: The type of solenoid being used, which can be set to single or double.
-* inverted (optional): A boolean value that specifies whether the solenoid output is inverted or not.
-
-```xml
-<subsystem type="Solenoid" id="Solenoid_Subsyststem" >
-        <solenoid id="solenoid1" vendor="CTREPCM" port="7" type="single" inverted="true"/>
-    </subsystem>
-```
