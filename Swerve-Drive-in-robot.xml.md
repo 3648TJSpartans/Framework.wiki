@@ -4,14 +4,6 @@ This document describes an XML configuration for a Swerve Drive Robot. The confi
 To use this configuration, you will need a robot with a Swerve Drive system. Additionally, you will need knowledge of XML markup language and the robot's hardware configuration.
 ## XML Configuration
 The configuration is defined using XML markup language. It contains the following elements:
-### Robot Element
-The Robot element is the root element of the configuration. It contains an attribute called module that defines the modules used by the robot.
-
-```xml
-<robot module="1">
-  <!-- Module configurations go here -->
-</robot>
-```
 ### Subsystem Element
 The Subsystem element defines the subsystem used by the robot. It contains the following attributes:
 
