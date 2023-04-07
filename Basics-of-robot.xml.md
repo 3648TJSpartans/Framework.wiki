@@ -7,13 +7,13 @@ The root element of this XML document is "robot". Within the "robot" element, th
 ```xml
 <?xml version="1.0"?>
 <robot>
-<subsystem type="Subsystem Type" id="SubsystemID">
+    <subsystem type="Motor" id="armChain">
 
-</subsystem>
+    </subsystem>
 
 </robot>
 ```
-Each subsystem element has a type attribute that specifies the type of subsystem it is, and an id attribute that uniquely identifies the subsystem. Within each subsystem element, there is a motor or motor group element, which represents the motor(s) that make up the subsystem.
+Each subsystem element has a type attribute that specifies the type of subsystem it is, and an id attribute that uniquely identifies the subsystem. Within each subsystem element, there is a motor or motor group element, which represents the motor(s) that make up the subsystem. To use the motor element, you can include it as a child element of a subsystem element, which groups motors and other components that work together.
 
 The motor element should have the following attributes:
 
@@ -24,8 +24,8 @@ The motor element should have the following attributes:
 * idleMode (optional): The idle mode of the motor, which can be set to break or coast.
 
 ```xml
- <subsystem type="Motor" id="armChain">
-        <motor id="armChain_Motor" controller="sparkmax" port="11" idleMode="break">
+  <subsystem type="Motor" id="wrist" >
+        <motor id="wrist_motor" controller="sparkmax" port="13" idleMode="break">
 
         </motor>
     </subsystem>
@@ -41,9 +41,34 @@ encoder element defines an encoder connected to the motor. It can have the follo
 * port_one (optional): The first port number of the encoder if there are multiple ports.
 
 ```xml
-<subsystem type="Motor" id="armChain">
-        <motor id="armChain1" controller="sparkmax" port="11" idleMode="break">
-            <encoder id="armChainEncoder" port="encoder" />
+ <subsystem type="Motor" id="wrist" >
+        <motor id="wrist_motor" controller="sparkmax" port="13" idleMode="break">
+            <encoder id="wrist_encoder" type="relative" port="encoder"/>
+            <encoder id="wrist_hexencoder" type="absolute" port="data" inverted="false"  />
+        </motor>
+    </subsystem>
+```
+pid element defines a PID controller for the motor. It can have the following attributes:
+* id: A unique identifier for the PID controller.
+* encoderPort (optional): The encoder port is the port that the encoder is plugged into(data or encoder) this is only used when it is a child element of a motor
+* kp: The proportional gain of the PID controller.
+* ki (optional): The integral gain of the PID controller.
+* kd (optional): The derivative gain of the PID controller.
+* kf (optional): The feedforward gain of the PID controller.
+* kMinOutput (optional): The minimum output of the PID controller.
+* kMaxOutput (optional): The maximum output of the PID controller.
+* distance_per_pulse (optional): The distance traveled by the motor per encoder pulse.
+* setPositionPIDWrappingEnabled (optional): A boolean value that specifies whether the PID controller should wrap setpoints.
+* setPositionPIDWrappingMinInput (optional): The minimum input value for wrapping.
+* setPositionPIDWrappingMaxInput (optional): The maximum input value for wrapping.
+
+```xml 
+<subsystem type="Motor" id="wrist" >
+        <motor id="wrist1" controller="sparkmax" port="13" idleMode="break">
+            <encoder id="wrist_encoder" type="relative" port="encoder"/>
+            <encoder id="wrist_hexencoder" type="absolute" port="data" inverted="false"  />
+            <pid id="PID" encoderPort="data" kp="6" ki="0" kd="0" kf="0" kMinOutput="-1.0" kMaxOutput="1.0" distance_per_pulse="6.283185307179586"
+                    setPositionPIDWrappingEnabled="true" setPositionPIDWrappingMinInput="0" setPositionPIDWrappingMaxInput="6.283185307179586"/>
         </motor>
     </subsystem>
 ```
