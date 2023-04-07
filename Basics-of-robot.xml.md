@@ -13,8 +13,10 @@ The root element of this XML document is "robot". Within the "robot" element, th
 
 </robot>
 ```
+### Subsystem Element
 Each subsystem element has a type attribute that specifies the type of subsystem it is, and an id attribute that uniquely identifies the subsystem. Within each subsystem element, there is a motor or motor group element, which represents the motor(s) that make up the subsystem. To use the motor element, you can include it as a child element of a subsystem element, which groups motors and other components that work together.
 
+### Motor Element
 The motor element should have the following attributes:
 
 * id: A unique identifier for the motor.
@@ -30,6 +32,8 @@ The motor element should have the following attributes:
         </motor>
     </subsystem>
 ```
+
+### Encoder Element 
 The motor element can also contain one or more encoder elements and a pid element.
 encoder element defines an encoder connected to the motor. It can have the following attributes:
 
@@ -48,6 +52,7 @@ encoder element defines an encoder connected to the motor. It can have the follo
         </motor>
     </subsystem>
 ```
+### PID Element
 pid element defines a PID controller for the motor. It can have the following attributes:
 * id: A unique identifier for the PID controller.
 * encoderPort (optional): The encoder port is the port that the encoder is plugged into(data or encoder) this is only used when it is a child element of a motor
