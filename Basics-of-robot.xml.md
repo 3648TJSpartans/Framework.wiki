@@ -3,6 +3,7 @@
 The robot.xml is an XML document that describes the configuration of a robot's subsystems. The document contains information about the type of subsystems, the motors, encoders, and PID controllers associated with them. The document is written in XML format and follows a specific syntax.
 
 ## Syntax
+
 The root element of this XML document is "robot". Within the "robot" element, there are several "subsystem" elements. Each "subsystem" element has a "type" attribute and an "id" attribute. The "type" attribute specifies the type of subsystem, while the "id" attribute provides a unique identifier for the subsystem.
 ```xml
 <?xml version="1.0"?>
