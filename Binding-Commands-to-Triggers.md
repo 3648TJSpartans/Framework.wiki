@@ -1,8 +1,8 @@
-Binding Commands to Triggers
+# Binding Commands to Triggers
 
 The following XML code contains examples of binding commands to triggers in a FRC (FIRST Robotics Competition) robot using WPILib and the Command-Based architecture.
 
-xml
+```xml
 
 <?xml version="1.0"?>
 <robot>
@@ -33,6 +33,7 @@ xml
         />
     </controller>
 </robot>
+```
 
 In this example, the XML code defines various buttons on a LOGITECH controller and their corresponding subsystems and commands, as well as default commands for the SwerveDrive subsystem. The trigger attribute specifies when the command should be executed based on the button press.
 
