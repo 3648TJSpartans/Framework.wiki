@@ -58,7 +58,6 @@ Additional parameters can be defined as attributes for the button tag, and these
   <li>button: The button on the controller being bound to a command.</li>
   <li>subsystemID: The subsystem to which the command belongs.</li>
   <li>command: The name of the command being bound.</li>
-  <li>trigger: The type of trigger for the command, such as "Pressed" or "Released".</li>
 </ul>
 
 
@@ -66,6 +65,34 @@ Additional parameters can be defined as attributes for the button tag, and these
 
 ## Default Command Configuration
 
-The defaultCommand tag is used to specify the default command for a subsystem. The subsystemID attribute specifies the ID of the subsystem, and the axisReference attribute specifies the axis of the controller that the command is associated with.
+### Understanding Default Commands
 
-The inverted attribute specifies whether the input should be inverted or not, and the deadzone attribute specifies the minimum value of the input that should be considered non-zero.
+Default commands are defined in the robot code using XML or other programming languages. The code typically includes tags that define the subsystems and the joystick or controller inputs, as well as the commands that are associated with these inputs.
+
+For example, consider the following default commands:
+
+```xml
+
+<defaultCommand subsystemID="armChain" axisReference="LEFT_JOYSTICK_X" command="Motor_Default" deadzone=".2" inverted="true" scale=".7"></defaultCommand>
+<defaultCommand subsystemID="arm" axisReference="LEFT_JOYSTICK_Y" command="Motor_Default" deadzone=".2" inverted="true" scale=".7"></defaultCommand>
+<defaultCommand subsystemID="wrist" axisReference="RIGHT_JOYSTICK_Y" command="Motor_Default" deadzone=".2"></defaultCommand>
+```
+<p>In this code, the first two default commands are associated with the left joystick of the controller, while the third
+    command is associated with the right joystick. The <code>subsystemID</code> attribute specifies the subsystem that
+    the command is associated with, while the <code>axisReference</code> attribute specifies the axis of the joystick
+    that the command is associated with.</p>
+<p>The <code>command</code> attribute specifies the name of the command that is executed, and this command is usually
+    defined in the robot code. The <code>deadzone</code> attribute specifies the minimum value of the joystick input
+    that is considered non-zero, while the <code>inverted</code> attribute specifies whether the input should be
+    inverted or not. The <code>scale</code> attribute specifies the scaling factor for the input, and is used to adjust
+    the speed of the subsystem movement.</p>
+
+### Customizing Default Commands
+
+<p>Default commands can be customized according to the specific requirements of the robot and its subsystems. The
+    deadzone and scale attributes can be adjusted to ensure that the subsystem movement is smooth and accurate, while
+    the inverted attribute can be used to reverse the direction of movement if needed.</p>
+<p>Custom commands can also be created to replace the default commands, and these commands can be defined in the robot
+    code using XML or other programming languages. These custom commands can be associated with the joystick or
+    controller inputs, and can be used to control the movement and functionality of the robot in a more specific and
+    precise manner.</p>
