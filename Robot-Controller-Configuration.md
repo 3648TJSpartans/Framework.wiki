@@ -21,9 +21,9 @@ The controller tag specifies the type of the controller used and its port number
         <button button="RIGHT_SHOULDER" subsystemID="claw" command="Motor_Set" trigger="Pressed" setPower="-1"></button>
         <button button="RIGHT_SHOULDER" subsystemID="claw" command="Motor_Set" trigger="Released" setPower="-.15"></button>
         
-        <!-- Toggle: generally not recommended. If stopped, starts. If started, stops. -->
-        <!-- <button button="A" subsystemID="Solenoid_Subsyststem" command="Solenoid_Set" trigger="pressed" extended="false"></button>
-        <button button="A" subsystemID="Solenoid_Subsyststem" command="Solenoid_Set" trigger="released" extended="true"></button> -->
+
+        <button button="A" subsystemID="Solenoid_Subsyststem" command="Solenoid_Set" trigger="pressed" extended="false"></button>
+        <button button="A" subsystemID="Solenoid_Subsyststem" command="Solenoid_Set" trigger="released" extended="true"></button>
         
         <!-- Additional parameters can be defined. It's up to the command to consume these. -->
         <defaultCommand subsystemID="SwerveDrive"
