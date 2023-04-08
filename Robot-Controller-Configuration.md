@@ -50,14 +50,17 @@ The trigger attribute can have different values depending on the desired behavio
     Toggle: Toggles the command on and off with each press of the button.
 
 Additional parameters can be defined as attributes for the button tag, and these parameters can be consumed by the associated command.
-### Keywords
+### Parameters
 <ul>
-  <li>type: The type of controller being used, in this case a Logitech controller.</li>
-  <li>port: The port number of the controller.</li>
-  <li>id: An optional ID for the controller, in case multiple controllers of the same type are being used.</li>
+  <li>port: The port number of the motor, sensor, or pneumatic.</li>
   <li>button: The button on the controller being bound to a command.</li>
-  <li>subsystemID: The subsystem to which the command belongs.</li>
+  <li>subsystemID: The subsystem to which the command will call.</li>
   <li>command: The name of the command being bound.</li>
+  <li>setPower: Set motor to a power setting between 0 and 1.</li>
+  <li>setVelocity: Set motor to a desired RPM (requires a PID).</li>
+  <li>setPosition: Set motor to a desired position (requires a PID).</li>
+  <li>incrementPosition: Increment motor position by a given constant. (requires a PID).</li>
+  <li>stayPosition: Holds motor at current position (requires a PID).</li>
 </ul>
 
 
@@ -67,7 +70,7 @@ Additional parameters can be defined as attributes for the button tag, and these
 
 ### Understanding Default Commands
 
-Default commands are defined in the robot code using XML or other programming languages. The code typically includes tags that define the subsystems and the joystick or controller inputs, as well as the commands that are associated with these inputs.
+Default commands are defined in the robot code using XML. The code includes tags that define the subsystems and the joystick inputs, as well as the commands that are associated with these inputs.
 
 For example, consider the following default commands:
 
@@ -81,18 +84,15 @@ For example, consider the following default commands:
     command is associated with the right joystick. The <code>subsystemID</code> attribute specifies the subsystem that
     the command is associated with, while the <code>axisReference</code> attribute specifies the axis of the joystick
     that the command is associated with.</p>
-<p>The <code>command</code> attribute specifies the name of the command that is executed, and this command is usually
+<p>The <code>command</code> attribute specifies the name of the command that is executed, and this command is
     defined in the robot code. The <code>deadzone</code> attribute specifies the minimum value of the joystick input
     that is considered non-zero, while the <code>inverted</code> attribute specifies whether the input should be
-    inverted or not. The <code>scale</code> attribute specifies the scaling factor for the input, and is used to adjust
-    the speed of the subsystem movement.</p>
+    inverted or not. The <code>scale</code> attribute specifies the scaling factor for the input.</p>
 
-### Customizing Default Commands
+### Parameters
+<ul>
+  <li>.</li>
 
-<p>Default commands can be customized according to the specific requirements of the robot and its subsystems. The
-    deadzone and scale attributes can be adjusted to ensure that the subsystem movement is smooth and accurate, while
-    the inverted attribute can be used to reverse the direction of movement if needed.</p>
-<p>Custom commands can also be created to replace the default commands, and these commands can be defined in the robot
-    code using XML or other programming languages. These custom commands can be associated with the joystick or
-    controller inputs, and can be used to control the movement and functionality of the robot in a more specific and
-    precise manner.</p>
+</ul>
+
+
