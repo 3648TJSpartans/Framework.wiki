@@ -1,4 +1,3 @@
-# Basics of robot.xml
 ## Introduction 
 The robot.xml is an XML document that describes the configuration of a robot's subsystems. The document contains information about the type of subsystems, the motors, encoders, and PID controllers associated with them. The document is written in XML format and follows a specific syntax.
 
