@@ -9,19 +9,21 @@ The controller tag specifies the type of the controller used and its port number
 <?xml version="1.0"?>
 <robot>
     <controller type="LOGITECH" port="0" id="PILOT">
-        <!-- Pressed: if not running, starts 1 time when pressed -->
+        <!-- Restarts robot code -->
         <button button="RESTART" subsystemID="SwerveDrive" command="SwerveDrive_SetRelative" trigger="Pressed"></button>
-        
-        <!-- WhenHeld: if not running, starts it 1 time and continues it execution until finished or not held. Does not restart -->
+
+        <!-- Sets new gryo offset -->
         <button button="A" subsystemID="SwerveDrive" command="SwerveDrive_UpdateFieldRelative" trigger="Pressed"></button>
         
-        <!-- Held: if not running, constantly runs or starts it while held -->
+        <!-- Open claw -->
         <button button="LEFT_SHOULDER" subsystemID="claw" command="Motor_Set" trigger="Pressed" setPower="1"></button>
         <button button="LEFT_SHOULDER" subsystemID="claw" command="Motor_Set" trigger="Released" setPower="0"></button>
+
+        <!-- Close claw -->
         <button button="RIGHT_SHOULDER" subsystemID="claw" command="Motor_Set" trigger="Pressed" setPower="-1"></button>
         <button button="RIGHT_SHOULDER" subsystemID="claw" command="Motor_Set" trigger="Released" setPower="-.15"></button>
         
-
+        <!-- Retract when pressed -->
         <button button="A" subsystemID="Solenoid_Subsyststem" command="Solenoid_Set" trigger="pressed" extended="false"></button>
         <button button="A" subsystemID="Solenoid_Subsyststem" command="Solenoid_Set" trigger="released" extended="true"></button>
         
@@ -42,27 +44,28 @@ The controller tag specifies the type of the controller used and its port number
 The button tag is used to define a button on the controller and its corresponding actions. The button attribute specifies the name of the button, and the subsystemID attribute specifies the subsystem that the button is associated with. The command attribute specifies the command that is executed when the button is pressed, and the trigger attribute specifies the type of trigger that is used for the command.
 
 The trigger attribute can have different values depending on the desired behavior of the command:
-
-    Pressed: The command is executed once when the button is pressed.
-    Held: The command is executed continuously as long as the button is held down.
-    WhenHeld: The command is executed once when the button is pressed and then continues its execution until the button is released.
-    Released: The command is executed once when the button is released.
-    Toggle: Toggles the command on and off with each press of the button.
-
+<ul>
+    <li><code>Pressed</code>: The command is executed once when the button is pressed.</li>
+    <li><code>Held</code>: The command is executed continuously as long as the button is held down.</li>
+    <li><code>WhenHeld</code>: The command is executed once when the button is pressed and then continues its execution until the button is released.</li>
+    <li><code>Released</code>: The command is executed once when the button is released.</li>
+    <li><code>Toggle</code>: Toggles the command on and off with each press of the button.</li>
+</ul>
 Additional parameters can be defined as attributes for the button tag, and these parameters can be consumed by the associated command.
+
 ### Parameters
 <ul>
-  <li>port: The port number of the motor, sensor, or pneumatic.</li>
-  <li>button: The button on the controller being bound to a command.</li>
-  <li>subsystemID: The subsystem to which the command will call.</li>
-  <li>command: The name of the command being bound.</li>
-  <li>setPower: Set motor to a power setting between 0 and 1.</li>
-  <li>setVelocity: Set motor to a desired RPM (requires a PID).</li>
-  <li>setPosition: Set motor to a desired position (requires a PID).</li>
-  <li>incrementPosition: Increment motor position by a given constant. (requires a PID).</li>
-  <li>stayPosition: Holds motor at current position (requires a PID).</li>
+  <li><code>port</code>: The port number of the motor, sensor, or pneumatic.</li>
+  <li><code>button</code>: The button on the controller being bound to a command.</li>
+  <li><code>subsystemID</code>: The subsystem to which the command will call.</li>
+  <li><code>command</code>: The name of the command being bound.</li>
+  <li><code>setPower</code>: Set motor to a power setting between 0 and 1.</li>
+  <li><code>setVelocity</code>: Set motor to a desired RPM (requires a PID).</li>
+  <li><code>setPosition</code>: Set motor to a desired position (requires a PID).</li>
+  <li><code>incrementPosition</code>: Increment motor position by a given constant. (requires a PID).</li>
+  <li><code>stayPosition</code>: Holds motor at current position (requires a PID).</li>
 </ul>
-
+<em>*Check the Java command before using any parameter, as they are set by the command.</em>
 
 
 
@@ -91,8 +94,11 @@ For example, consider the following default commands:
 
 ### Parameters
 <ul>
-  <li>.</li>
-
+  <li><code>subsystemID</code>: The subsystem to which the command will call.</li>
+  <li><code>axisReference</code>: The joystick on the controller being bound to a command.</li>
+  <li><code>deadzone</code>: Joystick deadzone cut-off value.</li>
+  <li><code>command</code>: The name of the command being bound.</li>
+  <li><code>inverted</code>: Inverts output when true.</li>
 </ul>
-
+<em>*Check the Java command before using any parameter, as they are set by the command.</em>
 
