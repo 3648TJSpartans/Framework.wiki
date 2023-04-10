@@ -1,5 +1,5 @@
 # Coding Autonomous code
-##Introduction
+## Introduction
 The auton folder is used to create several auton paths during the autonomous period of the game. First, create an XML file in the auton folder and name it with a name that resembles what the code will do.  
 
 ## Syntax 
