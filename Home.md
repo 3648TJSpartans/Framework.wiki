@@ -28,8 +28,11 @@ Once you have these prerequisites installed, you can follow these steps to start
 
 **More detailed guides**:
 
-- [Robot.xml](https://github.com/3648TJSpartans/Framework/wiki/Basics-of-robot.xml)
+- [Basics of robot.xml](https://github.com/3648TJSpartans/Framework/wiki/Basics-of-robot.xml)
 
-- [Controller](https://github.com/3648TJSpartans/Framework/wiki/Basics-of-robot.xml)
+- [Robot Controller Configuration](https://github.com/3648TJSpartans/Framework/wiki/Robot-Controller-Configuration)
 
-- [Autonomous](https://github.com/3648TJSpartans/Framework/wiki/Basics-of-robot.xml)
+- [Autonomous code](https://github.com/3648TJSpartans/Framework/wiki/Autonomous-code)
+
+
+
