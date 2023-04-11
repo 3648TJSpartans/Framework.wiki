@@ -26,7 +26,7 @@ Once you have these prerequisites installed, you can follow these steps to start
    7. Deploy the code to your robot and run it.
    8. Monitor the robot through Shuffleboard and terminal.
 
-**More detailed guide**:
+**More detailed guides**:
 
 - [Robot.xml](https://github.com/3648TJSpartans/Framework/wiki/Basics-of-robot.xml)
 
