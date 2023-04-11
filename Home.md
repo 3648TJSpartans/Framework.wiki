@@ -34,5 +34,6 @@ Once you have these prerequisites installed, you can follow these steps to start
 
 - [Autonomous code](https://github.com/3648TJSpartans/Framework/wiki/Autonomous-code)
 
+- [Swerve Drive in robot.xml](https://github.com/3648TJSpartans/Framework/wiki/Swerve-Drive-in-robot.xml)
 
 
