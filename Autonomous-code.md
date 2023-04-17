@@ -84,3 +84,4 @@ The commands types include:
 * SwerveDrive_Set: Sets the movement and direction of the robot's swerve drive system.
 * scorePos: Moves the robot to a specified position for scoring.
 * SwerveDrive_Balance: Attempts to balance the robot on a platform.
+* TankDrive_Set: Sets the movement and direction of the robot's tank drive system.
